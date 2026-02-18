@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Документы{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-file-earmark-text"></i> Документы</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-file-earmark-ruled text-primary"></i> Нормативные документы</h5>
+        <div class="list-group">
+            {% for doc in normative_docs %}
+            <a href="{% url 'download_document' doc.path %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">{{ doc.name }}</h6>
+                    <small>{{ doc.size }}</small>
+                </div>
+                <small><i class="bi bi-download"></i> Скачать</small>
+            </a>
+            {% empty %}
+            <p class="text-muted">Нормативные документы не найдены.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-file-earmark-arrow-down text-success"></i> Формы заявлений</h5>
+        <div class="row">
+            {% for doc in forms_docs %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6><i class="bi bi-file-earmark-arrow-down text-primary"></i> {{ doc.name }}</h6>
+                        <a href="{% url 'download_document' doc.path %}" class="btn btn-sm btn-outline-primary">Скачать форму</a>
+                        <small class="text-muted">{{ doc.size }}</small>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">Формы заявлений не найдены.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

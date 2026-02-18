@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги администрации{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-list-check text-success"></i> Услуги администрации</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4><i class="bi bi-file-text text-primary me-2"></i> Справки и документы</h4>
+                <ul>
+                    <li>Справка о составе семьи</li>
+                    <li>Выписка из домовой книги</li>
+                    <li>Справка о месте жительства</li>
+                    <li>Архивные справки</li>
+                </ul>
+                <button class="btn btn-primary">Получить услугу</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4><i class="bi bi-house text-success me-2"></i> Жилищные вопросы</h4>
+                <ul>
+                    <li>Постановка на очередь</li>
+                    <li>Субсидии на ЖКУ</li>
+                    <li>Капитальный ремонт</li>
+                    <li>Благоустройство дворов</li>
+                </ul>
+                <button class="btn btn-success">Получить услугу</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4><i class="bi bi-tree text-warning me-2"></i> Земельные вопросы</h4>
+                <ul>
+                    <li>Выдел земельного участка</li>
+                    <li>Разрешение на строительство</li>
+                    <li>Межевание земель</li>
+                    <li>Кадастровый учет</li>
+                </ul>
+                <button class="btn btn-warning">Получить услугу</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4><i class="bi bi-cash-coin text-danger me-2"></i> Социальная поддержка</h4>
+                <ul>
+                    <li>Пособия и выплаты</li>
+                    <li>Льготы ветеранам</li>
+                    <li>Поддержка многодетных</li>
+                    <li>Социальный контракт</li>
+                </ul>
+                <button class="btn btn-danger">Получить услугу</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости района{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-newspaper text-primary"></i> Новости Чкаловского района</h1>
+
+        {% for news_item in news %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">{{ news_item.title }}</h3>
+                <p class="text-muted">
+                    <i class="bi bi-calendar3"></i> {{ news_item.pub_date|date:"d.m.Y H:i" }}
+                    {% if news_item.category %}
+                    <i class="bi bi-tag ms-3"></i> {{ news_item.category.name }}
+                    {% endif %}
+                </p>
+                <p>{{ news_item.content|truncatewords:50 }}</p>
+                <a href="/news/{{ news_item.id }}/" class="btn btn-primary">Читать полностью</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Новостей пока нет
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

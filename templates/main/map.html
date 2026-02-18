@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}Карта района{% endblock %}
+
+{% block block_extra_css %}
+<style>
+  /* Стили для карты */
+#map {
+    width: 100%;  /* Полная ширина контейнера */
+    height: 900px;  /* Увеличенная высота — теперь 900px, попробуй 70vh ниже, если мало */
+    /* height: 70vh; /* Альтернатива: 70% высоты экрана для адаптивности */
+    min-height: 600px;  /* Минимальная высота для маленьких экранов */
+    border: 1px solid #ddd;  /* Опционально: рамка для видимости */
+    border-radius: 0.25rem;  /* Скруглённые углы, как у Bootstrap-карт */
+}
+
+/* Адаптация для больших экранов */
+@media (min-width: 1200px) {
+    #map {
+        height: 1000px;  /* Ещё больше на десктопах */
+    }
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    #map {
+        height: 500px;  /* Компактнее на телефонах */
+        min-height: 400px;  /* Чтобы не было слишком маленькой */
+    }
+    .col-md-10, .col-md-2 {
+        width: 100% !important;  /* На мобильных панель уйдёт вниз */
+    }
+}
+
+/* Убедись, что карточки растягиваются */
+.card-body {
+    padding: 1rem;  /* Стандартный отступ */
+}
+
+/* Специально для карты: убираем padding у card-body, чтобы карта была ближе к краям */
+#map-container .card-body {
+    padding: 0;  /* Без отступов для максимального размера */
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-geo-alt"></i> Карта Чкаловского района</h1>
+
+<div class="row">
+    <div class="col-md-10 col-12" id="map-container">  <!-- col-12 для мобильных: карта занимает полную ширину -->
+        <div class="card">
+            <div class="card-body">
+                <div id="map">Загрузка карты...</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 col-12">  <!-- col-12 для мобильных: панель уйдёт вниз -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-filter"></i> Фильтр объектов</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="schools" checked>
+                    <label class="form-check-label" for="schools">
+                        <i class="bi bi-book text-primary"></i> Школы
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="hospitals" checked>
+                    <label class="form-check-label" for="hospitals">
+                        <i class="bi bi-hospital text-danger"></i> Больницы
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="parks" checked>
+                    <label class="form-check-label" for="parks">
+                        <i class="bi bi-tree text-success"></i> Парки
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="administration" checked>
+                    <label class="form-check-label" for="administration">
+                        <i class="bi bi-building text-warning"></i> Администрация
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Легенда карты</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-building text-warning me-2"></i>
+                    <span>Администрация</span>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-book text-primary me-2"></i>
+                    <span>Образование</span>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-hospital text-danger me-2"></i>
+                    <span>Здравоохранение</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-tree text-success me-2"></i>
+                    <span>Парки и скверы</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list"></i> Список объектов</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 col-6">  <!-- col-6 для мобильных: по 2 карточки в ряд -->
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6><i class="bi bi-building text-warning"></i> Администрация района</h6>
+                                <p class="mb-1">ул. Белореченская, 21</p>
+                                <p class="text-muted small">Пн-Чт 9:00-18:00, Пт 9:00-17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6><i class="bi bi-book text-primary"></i> Школа №105</h6>
+                                <p class="mb-1">ул. Чкалова, 45</p>
+                                <p class="text-muted small">8:00-18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6><i class="bi bi-hospital text-danger"></i> Больница №3</h6>
+                                <p class="mb-1">ул. Садовая, 78</p>
+                                <p class="text-muted small">Круглосуточно</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6><i class="bi bi-tree text-success"></i> Парк Победы</h6>
+                                <p class="mb-1">пр. Космонавтов, 15</p>
+                                <p class="text-muted small">6:00-22:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<!-- Яндекс.Карты API (только если не загружено ранее) -->
+{% if not ymaps_loaded %}
+<script>
+    window.ymapsLoaded = false;
+</script>
+<script src="https://api-maps.yandex.ru/2.1/?apikey=055144b6-1db3-4baf-9ec8-b1bc3c4ea613&lang=ru_RU" type="text/javascript"></script>
+<script>
+    if (typeof ymaps !== 'undefined') {
+        window.ymapsLoaded = true;
+        console.log('Yandex Maps API загружен');
+    } else {
+        console.error('Ошибка загрузки Yandex Maps API');
+        document.getElementById('map').innerHTML = '<p class="text-danger">Ошибка: API не загрузился. Проверьте ключ в настройках Яндекса.</p>';
+    }
+</script>
+{% endif %}
+
+<script>
+    // Ждём загрузки ymaps
+    function waitForYmaps(callback, maxTries = 50, interval = 200) {
+        let tries = 0;
+        const check = setInterval(() => {
+            tries++;
+            if (typeof ymaps !== 'undefined' && ymaps.ready) {
+                clearInterval(check);
+                callback();
+            } else if (tries >= maxTries) {
+                clearInterval(check);
+                console.error('ymaps не загрузился после ожидания');
+                document.getElementById('map').innerHTML = '<p class="text-danger">Таймаут загрузки карты. Проверьте консоль.</p>';
+            }
+        }, interval);
+    }
+
+    waitForYmaps(function() {
+        console.log('ymaps готов');
+        initMap();
+    });
+
+    function initMap() {
+        try {
+            var myMap = new ymaps.Map('map', {
+                center: [56.85, 60.6],
+                zoom: 14,  // Увеличил zoom для большего масштаба района
+                controls: ['zoomControl', 'fullscreenControl']  // Добавлен fullscreenControl для полноэкранного режима
+            });
+            console.log('Карта инициализирована');
+
+            // Подстраиваем карту под размер контейнера
+            myMap.container.fitToViewport();
+
+            var objects = [
+                { name: 'Администрация района', coords: [56.85, 60.6], type: 'administration', iconColor: '#ffc107' },
+                { name: 'Школа №105', coords: [56.84, 60.58], type: 'schools', iconColor: '#0d6efd' },
+                { name: 'Больница №3', coords: [56.86, 60.62], type: 'hospitals', iconColor: '#dc3545' },
+                { name: 'Парк Победы', coords: [56.83, 60.59], type: 'parks', iconColor: '#198754' }
+            ];
+
+            var placemarks = [];
+            objects.forEach(function(obj) {
+                var placemark = new ymaps.Placemark(obj.coords, {
+                    balloonContent: `<strong>${obj.name}</strong><br>Тип: ${obj.type}`
+                }, {
+                    preset: 'islands#icon',
+                    iconColor: obj.iconColor
+                });
+                placemarks.push({ placemark: placemark, type: obj.type });
+                myMap.geoObjects.add(placemark);
+            });
+
+            function filterMarkers() {
+                placemarks.forEach(function(item) {
+                    var checkbox = document.getElementById(item.type);
+                    if (checkbox.checked) {
+                        myMap.geoObjects.add(item.placemark);
+                    } else {
+                        myMap.geoObjects.remove(item.placemark);
+                    }
+                });
+            }
+
+            document.querySelectorAll('.form-check-input').forEach(checkbox => {
+                checkbox.addEventListener('change', filterMarkers);
+            });
+            filterMarkers();
+
+        } catch (error) {
+            console.error('Ошибка initMap:', error);
+            document.getElementById('map').innerHTML = '<p class="text-danger">Ошибка: ' + error.message + '</p>';
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}
